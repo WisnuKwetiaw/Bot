@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Keluhan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; font-family: 'Poppins', sans-serif; margin:0; padding:0; }
+body { min-height:100vh; display:flex; justify-content:center; align-items:center; background:#0f0c29; position:relative; overflow:hidden; }
+body::before { content:''; position:absolute; inset:0; background: radial-gradient(circle at top left, #7f00ff, transparent 40%), radial-gradient(circle at bottom right, #00eaff, transparent 40%); z-index:-1; }
+.card { width:100%; max-width:400px; padding:30px; border-radius:20px; background: rgba(255,255,255,0.15); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,0.25); box-shadow: 0 0 40px rgba(0,234,255,.4); animation: pop .6s ease; }
+@keyframes pop { from { transform:scale(.9); opacity:0;} to {transform:scale(1); opacity:1;} }
+h2 { text-align:center; color:#fff; margin-bottom:20px; }
+input, textarea { width:100%; padding:14px; margin-top:14px; border-radius:12px; border:none; outline:none; background: rgba(255,255,255,0.2); color:#fff; font-size:14px; transition:.3s; }
+input::placeholder, textarea::placeholder { color:#ddd; }
+input:focus, textarea:focus { background:rgba(255,255,255,0.3); box-shadow:0 0 15px #00eaff; }
+textarea { height:120px; resize:none; }
+button { width:100%; margin-top:25px; padding:14px; border-radius:14px; border:none; font-size:16px; font-weight:600; cursor:pointer; color:#0f0c29; background: linear-gradient(135deg,#00eaff,#7f00ff); transition:.3s; }
+button:hover { transform:translateY(-3px); box-shadow:0 15px 30px rgba(0,234,255,.6); }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h2>🚀 Keluhan Sukasetia & Sukamukti</h2>
+  <form id="form">
+    <input type="text" id="nama" placeholder="Nama" required>
+    <textarea id="pesan" placeholder="Keluhan" required></textarea>
+    <button type="submit">Kirim 🔥</button>
+  </form>
+</div>
+
+<script>
+const TOKEN = "7965312124:AAFhYv2Ptd0Ct2T3azF-XOVLhbn9UlSej64";
+const CHAT_ID = "6456472150";
+
+document.getElementById("form").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const nama = document.getElementById("nama").value;
+  const pesan = document.getElementById("pesan").value;
+
+  // FORMAT PESAN MODERN
+  const text = `📩 *📨 PESAN BARU!*\n\n` +
+               `*👤 Nama:* ${nama}\n` +
+               `*💬 Pesan:*\n${pesan}\n\n` +
+               `✨ _Dikirim lewat Form Web_`;
+
+  fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: CHAT_ID,
+      text: text,
+      parse_mode: "Markdown"
+    })
+  }).then(() => alert("Pesan terkirim!"));
+
+  // opsional: clear form setelah kirim
+  document.getElementById("form").reset();
+});
+</script>
+
+</body>
+</html>
